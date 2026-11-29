@@ -76,6 +76,9 @@
   "markdown": {
     "parser": {
       "frontmatter": true
+    },
+    "formatter": {
+      "enabled": false
     }
   },
   "vcs": {

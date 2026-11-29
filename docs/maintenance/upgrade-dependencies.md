@@ -26,6 +26,7 @@ Rules:
 
 - Upgrade every dependency, major versions included. Set each [pinned package](#pinned-packages) back to the latest version of its allowed range before the install.
 - Search the code for dependency versions written outside `package.json`, such as in the README or tests, and update them. `npm-check-updates` does not see them.
+- Bump by hand the `markdownlint-cli2` version pinned in the `lint:md` script.
 - `npm-check-updates` skips `peerDependencies`. Align their ranges by hand: each range accepts the versions the tests use, and excludes the versions known to break the dialect.
 - Leave the Node and npm versions unchanged: `.nvmrc`, `engines`, `packageManager`.
 - Fix what breaks, in code, configuration or types. Read the migration guide of each new major version.
@@ -36,8 +37,8 @@ Rules:
 ## Biome
 
 - When a new Biome version checks more files, as 2.6 did with Markdown, keep the checks on. Exclude only the files that tools write, with negated globs in `files.includes`.
-- Keep `"markdown": { "parser": { "frontmatter": true } }` in `biome.json`. Without it, `npm run lint:fix` breaks the YAML front matter of the docs.
-- Run `npm run lint:fix` and review the result. Biome reformats the tables and code samples of Markdown files.
+- Keep `"markdown": { "parser": { "frontmatter": true }, "formatter": { "enabled": false } }` in `biome.json`. The parser reads the YAML front matter of the docs. The formatter stays off because it pads tables: `lint:md` compacts them instead, with `.markdownlint-cli2.mjs`.
+- Run `npm run lint:fix` and review the result.
 - `nursery.noFloatingPromises` stays on. With Biome 2.6.9, it raises `biome check .` from 0.3 s and 50 MB to 0.8 s and 110 MB. Measure both runs again with `/usr/bin/time -v` at each Biome upgrade, and turn the rule off when its cost becomes too high.
 
 ## Pinned packages
