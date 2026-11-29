@@ -4,7 +4,7 @@ The everyday workflow of this repository. Run `npx alignfirst docmap` for the de
 
 ## Stack and layout
 
-A single TypeScript package (ESM only), published as `knex-libsql-client`: a Knex dialect for `@libsql/client`. Source in `src/`, tests in `test/` (Vitest), lint and format with Biome, compiled output in `dist/`.
+A single TypeScript package (ESM only), published as `knex-libsql-client`: a Knex dialect for `@libsql/client`. Source in `src/`, tests in `test/` (Vitest), lint and format with Biome and markdownlint-cli2, compiled output in `dist/`.
 
 ## Workspaces
 
@@ -22,10 +22,10 @@ Successful setup leaves dependencies installed and the package compiled. This re
 ## Everyday commands
 
 | Command | Purpose |
-|---------|---------|
+| --- | --- |
 | `npm run build` | Compile TypeScript |
 | `npm test` | Run the test suite |
-| `npm run lint` / `npm run lint:fix` | Check / fix with Biome |
+| `npm run lint` / `npm run lint:fix` | Check / fix code style |
 | `npm run check` | Lint + build + test — run before any push |
 | `npx alignfirst docmap` | Browse the project documentation |
 | `npx -y alignfirst workspace <command>` | Manage worktree workspaces (`--guide` for the procedures) |
