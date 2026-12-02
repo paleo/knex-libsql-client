@@ -57,18 +57,12 @@ const db = createLibsqlKnex({
 | `authToken` | Auth token for remote LibSQL connections. |
 | `initCommands` | Array of SQL statements to execute on each new connection, in order. Useful for PRAGMAs such as `PRAGMA foreign_keys = ON`. A failure in any command discards the connection. |
 
-## Contribute
-
-After a fresh clone:
+## Local environment installation
 
 ```sh
-mkdir .plans   # or `npx alignfirst plans setup <clone-path>` with the team plans repository
+mkdir .plans
 npx -y alignfirst workspace setup
 ```
-
-The tooling runs [AlignFirst](https://github.com/paleo/alignfirst) through `npx alignfirst`. Install it globally (`npm install -g alignfirst`) to use the bare `alignfirst` command.
-
-See [DEVELOPERS.md](DEVELOPERS.md) for the development workflow.
 
 ## License
 

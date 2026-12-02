@@ -21,6 +21,8 @@ read_when:
 
 The pool defaults to `{ min: 1, max: 1 }` (inherited SQLite3 behavior).
 
+If present, `.local/knex` is the local Knex reference checkout for inspecting inherited behavior.
+
 ## Transaction Handling
 
 This is the critical piece that differentiates this package from abandoned alternatives. See `src/transaction-libsql.ts`.

@@ -10,7 +10,6 @@
     }
   },
   "plans": { "repositoryFolder": "knex-libsql-client", "autoArchive": true },
-  "developerInstructions": "DEVELOPERS.md",
   "workspace": {
     "sharedDirs": [".local"],
     "finalize": [
