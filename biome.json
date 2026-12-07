@@ -65,7 +65,7 @@
     "includes": [
       "**",
       "!**/.local",
-      "!**/.local-wt",
+      "!**/.data",
       "!**/.plans",
       "!**/dist",
       "!**/node_modules",
